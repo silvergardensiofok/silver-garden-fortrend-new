@@ -253,6 +253,78 @@ const extraVoiceItems: MenuItem[] = [
   { id: "nearby", label: tr("Környék","Nearby","Umgebung","Dintorni","Okolica","Поруч"), answer: tr("A környéken ajánljuk a Valhalla Bistrót, a Kiskert Éttermet és a Silver Éttermet. Bevásárlás: a PAR üzlet körülbelül 100 méterre található, a Lidl pedig körülbelül 8 perc sétára van. A gyógyszertár a Lidl mellett található. A strandot a parkoló bal oldalánál induló levezető úton körülbelül 2 perc alatt éri el.","Nearby we recommend Valhalla Bistro, Kiskert Restaurant and Silver Restaurant. For shopping, PAR store is about 100 meters away and Lidl is about 8 minutes away on foot. The pharmacy is next to Lidl. The beach can be reached in about 2 minutes via the path on the left side of the parking area.","In der Nähe empfehlen wir das Valhalla Bistro, das Kiskert Restaurant und das Silver Restaurant. Einkaufsmöglichkeiten: Das PAR-Geschäft ist etwa 100 Meter entfernt und Lidl etwa 8 Minuten zu Fuß. Die Apotheke befindet sich neben Lidl. Den Strand erreichen Sie in etwa 2 Minuten über den Weg links vom Parkplatz.","Nei dintorni consigliamo Valhalla Bistro, Kiskert Restaurant e Silver Restaurant. Per fare la spesa, il negozio PAR è a circa 100 metri e Lidl a circa 8 minuti a piedi. La farmacia si trova accanto al Lidl. La spiaggia è raggiungibile in circa 2 minuti tramite il sentiero a sinistra del parcheggio.","W pobliżu polecamy Valhalla Bistro, restaurację Kiskert oraz Silver Restaurant. Sklep PAR znajduje się około 100 metrów stąd, a Lidl około 8 minut spacerem. Apteka znajduje się obok Lidla. Na plażę dojdziesz w około 2 minuty ścieżką po lewej stronie parkingu.","Поруч рекомендуємо Valhalla Bistro, ресторан Kiskert і Silver Restaurant. Магазин PAR знаходиться приблизно за 100 метрів, а Lidl — за 8 хвилин пішки. Аптека розташована поруч із Lidl. До пляжу можна дійти приблизно за 2 хвилини доріжкою ліворуч від парковки.") },
   { id: "programs", label: tr("Programlehetőségek","Programs","Programme","Attività","Atrakcje","Розваги"), answer: tr("Programokhoz javaslom a Balaton-parti sétát, strandot, hajózást, kilátókat és a siófoki esti programokat.","For things to do, I suggest a lakeside walk, beach, boat trips, viewpoints, and evening programs in Siófok.","Für Aktivitäten empfehle ich einen Spaziergang am Balaton, Strand, Schifffahrt, Aussichtspunkte und Abendprogramme in Siófok.","Per le attività consiglio una passeggiata sul lago, la spiaggia, gite in barca, punti panoramici e programmi serali a Siófok.","Jeśli chodzi o atrakcje, polecam spacer nad Balatonem, plażę, rejsy statkiem, punkty widokowe i wieczorne wyjścia w Siófok.","Щодо розваг, раджу прогулянку набережною Балатону, пляж, прогулянки на кораблику, оглядові точки та вечірні програми в Шіофоку.") },
   { id: "balaton", label: tr("Balaton","Lake Balaton","Balaton","Balaton","Balaton","Балатон"), answer: tr("A Balaton Magyarország legnagyobb tava. Siófokon népszerű a szabadstrand és a kikötő.","Lake Balaton is Hungary's largest lake. In Siófok, the free beach and the harbour are popular.","Der Balaton ist der größte See Ungarns. In Siófok sind der freie Strand und der Hafen besonders beliebt.","Il Balaton è il lago più grande dell’Ungheria. A Siófok sono molto popolari la spiaggia libera e il porto.","Balaton to największe jezioro na Węgrzech. W Siófok popularne są plaża bezpłatna i port.","Балатон — найбільше озеро Угорщини. У Шіофоку популярні безкоштовний пляж і порт.") },
+    {
+    id: "ettermek",
+    label: tr("Éttermek","Restaurants","Restaurants","Ristoranti","Restauracje","Ресторани"),
+    answer: tr(
+      "Ajánlott: Valhalla Bistro. Silver Étterem,  Kiskert Étterem.",
+      "Recommended: Valhalla Bistro, Silver Restaurant, Kiskert Restaurant.",
+      "Empfohlen: Valhalla Bistro. Silver Restaurant, Kiskert Restaurant.",
+      "Consigliato: Valhalla Bistro. Silver Restaurant, Kiskert Restaurant.",
+      "Polecane: Valhalla Bistro. Silver Restaurant, Kiskert Restaurant.",
+      "Рекомендовано: Valhalla Bistro. Silver Restaurant, Kiskert Restaurant."
+    )
+  },
+  {
+    id: "kerekpar",
+    label: tr("Kerékpárbérlés","Bike rental","Fahrradverleih","Noleggio bici","Wynajem roweru","Оренда велосипедів"),
+    answer: tr(
+      "Kerékpárbérlés: Balaton Bike Tour Siófok+36 30 7372201.",
+      "Bike rental: Balaton Bike Tour Siófok+36 30 7372201.",
+      "Fahrradverleih: Balaton Bike Tour Siófok+36 30 7372201.",
+      "Noleggio bici: Balaton Bike Tour Siófok+36 30 7372201.",
+      "Wynajem roweru: Balaton Bike Tour Siófok+36 30 7372201.",
+      "Оренда велосипедів: Balaton Bike Tour Siófok+36 30 7372201."
+    )
+  },
+  {
+    id: "vitorlazas",
+    label: tr("Vitorlázás","Sailing","Segeln","Vela","Żeglarstwo","Вітрильний спорт"),
+    answer: tr(
+      "Vitorlázás: +36 70 408 94 37",
+      "Sailing: +36 70 4089437",
+      "Segeln: +36 70 4089437",
+      "Vela: +36 70 4089437",
+      "Żeglarstwo: +36 70 4089437",
+      "Вітрильний спорт: +36 70 4089437"
+    )
+  },
+  {
+    id: "taxi",
+    label: tr("Taxi rendelés","Taxi order","Taxi bestellen","Taxi","Taxi","Таксі"),
+    answer: tr(
+      "Taxi rendelés: 06 20 9756440",
+      "Taxi: 06 20 9756440",
+      "Taxi: 06 20 9756440",
+      "Taxi: 06 20 9756440",
+      "Taxi: 06 20 9756440",
+      "Таксі: 06 20 9756440"
+    )
+  },
+  {
+    id: "etelrendeles",
+    label: tr("Ételrendelés","Food delivery","Essen bestellen","Ordine cibo","Zamów jedzenie","Замовлення їжі"),
+    answer: tr(
+      "Ételrendelés: Amigo Etterem 06 84 310 923",
+      "Food delivery: Amigo Etterem 06 84 310 923",
+      "Essen bestellen: Amigo Etterem 06 84 310 923",
+      "Ordine cibo: Amigo Etterem 06 84 310 923",
+      "Zamów jedzenie: Amigo Etterem 06 84 310 923",
+      "Замовлення їжі: Amigo Etterem 06 84 310 923"
+    )
+  },
+  {
+    id: "dohanyzas",
+    label: tr("Dohányzás","Smoking","Rauchen","Fumare","Palenie","Куріння"),
+    answer: tr(
+      "Dohányzás A szobában tilos kizárólag a teraszon illetve a kijelölt helyen engedélyezett.",
+      "Smoking It is not allowed in the room, only on the terrace or in the designated area..",
+      "Rauchen Im Zimmer ist es nicht gestattet, nur auf der Terrasse oder im dafür vorgesehenen Bereich..",
+      "Fumare è consentito Non è consentito in camera, ma solo sulla terrazza o nell'area designata..",
+      "Palenie W pokoju nie wolno przebywać, można przebywać jedynie na tarasie lub w wyznaczonym miejscu..",
+      "Куріння У номері не дозволяється, лише на терасі або у відведеній для цього зоні.."
+    )
+  },
 ];
 
 const flattenRouteItems = (routes: Record<string | number, RouteInfo>, prefix: string) =>
