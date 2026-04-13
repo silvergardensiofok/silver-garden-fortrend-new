@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -263,11 +264,80 @@ const flattenRouteItems = (routes: Record<string | number, RouteInfo>, prefix: s
 
 const phraseMatches = (q: string, phrases: string[]) =>
   phrases.some((p) => q.includes(normalizeForMatch(p)));
+const tokenize = (text: string) => normalizeForMatch(text).split(" ").filter(Boolean);
 
+const getTokenOverlapScore = (a: string, b: string) => {
+  const aTokens = tokenize(a);
+  const bTokens = tokenize(b);
+
+  if (!aTokens.length || !bTokens.length) return 0;
+
+  const bSet = new Set(bTokens);
+  let hits = 0;
+
+  for (const token of aTokens) {
+    if (token.length < 2) continue;
+    if (bSet.has(token)) hits += 1;
+  }
+
+  return hits / aTokens.length;
+};
+
+const getBestFaqMatch = (question: string, faqItems: FAQItem[]) => {
+  const q = normalizeForMatch(question);
+  let best: { item: FAQItem; score: number } | null = null;
+
+  for (const item of faqItems) {
+    for (const rawCandidate of item.kerdesek ?? []) {
+      const candidate = normalizeForMatch(rawCandidate);
+      if (!candidate) continue;
+
+      let score = 0;
+
+      if (q === candidate) {
+        score = 100;
+      } else if (q.includes(candidate)) {
+        score = Math.min(95, 60 + candidate.length);
+      } else if (candidate.includes(q) && q.length >= 4) {
+        score = Math.min(90, 55 + q.length);
+      } else {
+        const overlap1 = getTokenOverlapScore(q, candidate);
+        const overlap2 = getTokenOverlapScore(candidate, q);
+        const overlap = Math.max(overlap1, overlap2);
+
+        if (overlap >= 0.8) score = 85;
+        else if (overlap >= 0.65) score = 75;
+        else if (overlap >= 0.5) score = 65;
+      }
+
+      if (score > 0 && (!best || score > best.score)) {
+        best = { item, score };
+      }
+    }
+  }
+
+  return best;
+};
+
+const getFaqAnswerText = (item: FAQItem, selectedLanguage: LangCode) => {
+  if (item.valaszok?.[selectedLanguage]) return item.valaszok[selectedLanguage] ?? null;
+  if (item.valaszok?.["hu-HU"]) return item.valaszok["hu-HU"] ?? null;
+  if (typeof item.valasz === "string") return item.valasz;
+  return null;
+};
 function getSimpleAnswer(userMessage: string, selectedLanguage: LangCode): string | null {
   const question = normalizeForMatch(userMessage);
   const data = knowledge as any;
+  
+  const faqFromJson = Array.isArray(data?.faq) ? (data.faq as FAQItem[]) : [];
 
+  if (faqFromJson.length > 0) {
+    const bestMatch = getBestFaqMatch(question, faqFromJson);
+    if (bestMatch && bestMatch.score >= 65) {
+      const faqText = getFaqAnswerText(bestMatch.item, selectedLanguage);
+      if (faqText) return faqText;
+    }
+  }
   // EMAIL
 if (question.includes("email") || question.includes("e-mail")) {
   const email = data?.email ?? CONTACT_EMAIL;
@@ -370,19 +440,7 @@ if (
   }
 
   // FAQ - MARADJON A VÉGÉN
-  if (data.faq) {
-    for (const item of data.faq as FAQItem[]) {
-      for (const q of item.kerdesek ?? []) {
-        const normalizedQ = normalizeForMatch(q);
-
-        if (normalizedQ.length > 3 && question.includes(normalizedQ)) {
-          if (item.valaszok?.[selectedLanguage]) return item.valaszok[selectedLanguage] ?? null;
-          if (item.valaszok?.["hu-HU"]) return item.valaszok["hu-HU"] ?? null;
-          if (typeof item.valasz === "string") return item.valasz;
-        }
-      }
-    }
-  }
+  
 
   return null;
 }
@@ -401,9 +459,11 @@ export default function Home() {
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const recognitionTimeoutRef = useRef<number | null>(null);
   const speakTimeoutRef = useRef<number | null>(null);
+  const micStreamRef = useRef<MediaStream | null>(null);
   const isStartingRecognitionRef = useRef(false);
   const isStoppingRecognitionRef = useRef(false);
   const handledResultRef = useRef(false);
+  const manualStopRef = useRef(false);
   const recognitionSessionRef = useRef(0);
 
   const ui = useMemo(
@@ -497,6 +557,12 @@ export default function Home() {
         recognitionRef.current?.abort?.();
         recognitionRef.current?.stop();
       } catch {}
+
+            try {
+        micStreamRef.current?.getTracks().forEach((track) => track.stop());
+      } catch {}
+
+      micStreamRef.current = null;
     };
   }, []);
 
@@ -545,33 +611,42 @@ export default function Home() {
       recognitionTimeoutRef.current = null;
     }
   };
-
-  const forceStopRecognition = () => {
-    clearRecognitionTimeout();
-
+  const stopMicStream = () => {
     try {
-      if (recognitionRef.current) {
-        recognitionRef.current.onstart = null;
-        recognitionRef.current.onresult = null;
-        recognitionRef.current.onerror = null;
-        recognitionRef.current.onend = null;
-      }
+      micStreamRef.current?.getTracks().forEach((track) => track.stop());
     } catch {}
-
-    try {
-      recognitionRef.current?.abort?.();
-    } catch {}
-
-    try {
-      recognitionRef.current?.stop();
-    } catch {}
-
-    recognitionRef.current = null;
-    isStartingRecognitionRef.current = false;
-    isStoppingRecognitionRef.current = false;
-    handledResultRef.current = false;
-    setIsListening(false);
+    micStreamRef.current = null;
   };
+  
+    const forceStopRecognition = (manual = false) => {
+  clearRecognitionTimeout();
+  stopMicStream();
+
+  manualStopRef.current = manual;
+
+  try {
+    if (recognitionRef.current) {
+      recognitionRef.current.onstart = null;
+      recognitionRef.current.onresult = null;
+      recognitionRef.current.onerror = null;
+      recognitionRef.current.onend = null;
+    }
+  } catch {}
+
+  try {
+    recognitionRef.current?.abort?.();
+  } catch {}
+
+  try {
+    recognitionRef.current?.stop();
+  } catch {}
+
+  recognitionRef.current = null;
+  isStartingRecognitionRef.current = false;
+  isStoppingRecognitionRef.current = false;
+  handledResultRef.current = false;
+  setIsListening(false);
+};
 
   const speak = (text: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
@@ -783,13 +858,16 @@ export default function Home() {
   const startListening = async () => {
     if (typeof window === "undefined") return;
 
-    if (isListening) {
-      forceStopRecognition();
+        if (isListening) {
+      forceStopRecognition(true);
+      setHeardText("");
+      setAnswer(getText(ui.pressToTalk, selectedLanguage));
       return;
     }
 
-    if (isStartingRecognitionRef.current) return;
+        if (isStartingRecognitionRef.current) return;
     isStartingRecognitionRef.current = true;
+    manualStopRef.current = false;
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
@@ -812,8 +890,12 @@ export default function Home() {
     recognitionSessionRef.current += 1;
     const sessionId = recognitionSessionRef.current;
 
-    try {
-      await navigator.mediaDevices.getUserMedia({ audio: true });
+        try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micStreamRef.current = stream;
+
+      stream.getTracks().forEach((track) => track.stop());
+      micStreamRef.current = null;
     } catch {
       setAnswer(getText(ui.micDenied, selectedLanguage));
       isStartingRecognitionRef.current = false;
@@ -837,7 +919,7 @@ export default function Home() {
       recognitionTimeoutRef.current = window.setTimeout(() => {
         if (recognitionSessionRef.current !== sessionId) return;
         if (!handledResultRef.current) {
-          forceStopRecognition();
+                    forceStopRecognition(false);
           setHeardText("");
           setAnswer(getText(ui.noSpeech, selectedLanguage));
         }
