@@ -1,0 +1,31 @@
+{
+  "hotel_nev": "Silver Garden Siófok",
+  "rovid_nev": "Silver Garden",
+  "cim": "8600 Siófok, Deák Ferenc sétány 57.",
+  "telefon": "+36 70 408 94 37",
+  "email": "info@silvergarden.hu",
+  "weboldal": "https://www.silvergarden.hu",
+  "google_maps": "https://maps.app.goo.gl/bf3tNMf9y2hSDFSY7",
+  "recepcio_24_7": "Igen, 24 órás self check-in elérhető.",
+  "wifi": {
+    "wifi_nev": "SilverGarden",
+    "wifi_jelszo": "balatonlive"
+  },
+  "faq": [
+    {
+      "id": "parkolas",
+      "kerdesek": ["van parkolas", "parkolás", "parking"],
+      "valasz": "Igen, van parkolási lehetőség."
+    },
+    {
+      "id": "reggeli",
+      "kerdesek": ["van reggeli", "reggeli", "breakfast"],
+      "valasz": "A reggeli elérhetőségéről kérlek érdeklődj a recepción."
+    },
+    {
+      "id": "kisallat",
+      "kerdesek": ["lehet kutyat hozni", "kisallat", "pet friendly"],
+      "valasz": "A kisállat behozataláról kérlek érdeklődj a recepción."
+    }
+  ]
+}
