@@ -229,7 +229,7 @@ const faqItems: MenuItem[] = [
     id: "reggeli",
     label: tr("Reggeli", "Breakfast", "Frühstück", "Colazione", "Śniadanie", "Сніданок"),
     answer: tr(
-      "A reggeli minden nap 8:00 és 10:00 között érhető el. Ár: 8 euro / fő / nap. Választható 4 féle étel, jellemzően tojásos ételek. Tartalmaz narancslevet és kávét.",
+      "A reggeli minden nap 8:00 és 10:00 között érhető el. Ár: 8 euro per fő per nap. Választható 4 féle étel, jellemzően tojásos ételek. Tartalmaz narancslevet és kávét.",
       "Breakfast is available every day between 8:00 and 10:00. Price: 8 euro per person per day. There are 4 dish options, usually egg dishes. Orange juice and coffee are included.",
       "Das Frühstück ist täglich zwischen 8:00 und 10:00 Uhr verfügbar. Preis: 8 Euro pro Person pro Tag. Es gibt 4 Speisen zur Auswahl, meist Eierspeisen. Orangensaft und Kaffee sind inklusive.",
       "La colazione è disponibile ogni giorno dalle 8:00 alle 10:00. Prezzo: 8 euro a persona al giorno. Ci sono 4 piatti tra cui scegliere, di solito a base di uova. Include succo d'arancia e caffè.",
@@ -239,7 +239,7 @@ const faqItems: MenuItem[] = [
   },
   { id: "wifi", label: tr("Wifi","Wifi","WLAN","Wifi","Wifi","Wi‑Fi"), answer: tr("A wifi neve SilverGarden. A jelszó balatonlive, kisbetűvel, egybeírva.","The wifi name is SilverGarden. The password is balatonlive in lowercase, written together.","Das WLAN heißt SilverGarden. Das Passwort ist balatonlive, klein geschrieben und zusammen.","Il nome del wifi è SilverGarden. La password è balatonlive, in minuscolo e senza spazi.","Nazwa wifi to SilverGarden. Hasło to balatonlive, małymi literami, bez spacji.","Назва Wi‑Fi — SilverGarden. Пароль — balatonlive, маленькими літерами, без пробілів.") },
   { id: "parking", label: tr("Parkolás-Elektromos töltés","Parking-electric charge","Parken-elektrische Ladung","Parcheggio-carica elettrica","Parking-ładunek elektryczny","Паркування-електричний заряд"), answer: tr("A vendégek számára ingyenes parkoló áll rendelkezésre az épület előtt az utcai parkolóban. Az elektromos autó töltéshez mindenképpen keresse kollégánkat.","Free parking is available for guests in the street parking area in front of the building. For electric car charging, be sure to contact our colleague.","Für Gäste stehen kostenlose Parkplätze vor dem Gebäude auf den Straßenparkplätzen zur Verfügung. Für das Laden von Elektroautos wenden Sie sich bitte an unseren Kollegen.","Per gli ospiti è disponibile un parcheggio gratuito davanti all'edificio, nei posti auto sulla strada. Per la ricarica delle auto elettriche, si prega di contattare il nostro collega.","Dla gości dostępny jest bezpłatny parking przed budynkiem, na miejscach parkingowych przy ulicy. Jeśli interesują Cię kwestie związane z ładowaniem samochodów elektrycznych, koniecznie skontaktuj się z naszym kolegą.","Для гостей доступне безкоштовне паркування перед будівлею на вуличних місцях. Для заряджання електромобіля зверніться до нашого колеги.") },
-  { id: "wellness", label: tr("Wellnesz","Wellness","Wellness","Wellness","Wellness","Велнес"), answer: tr("A wellnesz a vendégek számára díj ellenében érhető el. A szauna használat 4000 forint per fő, 3 órára. A fürdőmedence ingyenesen használható május 1-től szeptember 30-ig.","The wellness area is available to guests for an extra fee. Sauna use costs 4000 forints per person for 3 hours. The swimming pool is free to use from May 1st to September 30th.","Der Wellnessbereich steht den Gästen gegen Gebühr zur Verfügung. Die Saunanutzung kostet 4000 Forint pro Person für 3 Stunden. Die Nutzung des Schwimmbads ist vom 1. Mai bis zum 30. September kostenlos.","L'area wellness è disponibile per gli ospiti a pagamento. L'uso della sauna costa 4000 fiorini a persona per 3 ore. La piscina è gratuita dal 1° maggio al 30 settembre.","Strefa wellness jest dostępna dla gości za dodatkową opłatą. Korzystanie z sauny kosztuje 4000 forintów za osobę na 3 godziny. Z basenu można korzystać bezpłatnie od 1 maja do 30 września.","Велнес-зона доступна для гостей за додаткову плату. Користування сауною коштує 4000 форинтів з особи за 3 години. Басейном можна користуватися безкоштовно з 1 травня по 30 вересня.") },
+  { id: "wellness", label: tr("Wellnesz","Wellness","Wellness","Wellness","Wellness","Велнес"), answer: tr("A wellnesz a vendégek számára díj ellenében érhető el. A szauna használat 4000 forint per fő, 3 órára. A Dzsakuzzi extra felár ellenében használható. Részletekről a recepción tud érdeklődni. A fürdőmedence ingyenesen használható május 1-től szeptember 30-ig.","Guests are available from all over the world. The fence is 4000 HUF/person, 3 hours. The jacuzzi can be used for an extra fee. For details, please contact the reception. The swimming pool engineering can be used from May 1st to September 30th.","Gäste aus aller Welt sind herzlich willkommen. Die Nutzung des Zauns kostet 4000 HUF pro Person für 3 Stunden. Der Whirlpool kann gegen Aufpreis genutzt werden. Für weitere Informationen wenden Sie sich bitte an die Rezeption. Die Schwimmbadanlage kann vom 1. Mai bis zum 30. September genutzt werden.","Ospiti provenienti da tutto il mondo sono benvenuti. L'accesso alla struttura costa 4000 HUF a persona per 3 ore. L'utilizzo della vasca idromassaggio è a pagamento. Per maggiori informazioni, si prega di contattare la reception. La piscina è accessibile dal 1° maggio al 30 settembre.","Goście z całego świata są dostępni. Opłata za ogrodzenie wynosi 4000 HUF/osobę za 3 godziny. Z jacuzzi można korzystać za dodatkową opłatą. Szczegółowe informacje dostępne są w recepcji. Z basenu można korzystać od 1 maja do 30 września.","Гості з усього світу. Вартість проживання становить 4000 форинтів з особи, 3 години. Джакузі можна використовувати за додаткову плату. За деталями звертайтеся на рецепцію. Інженерією басейну можна користуватися з 1 травня по 30 вересня.") },
   { id: "pool", label: tr("Medence","Pool","Pool","Piscina","Basen","Басейн"), answer: tr("A medence minden nap 9:00 és 21:00 között használható.","The pool can be used every day between 9:00 and 21:00.","Der Pool kann täglich zwischen 9:00 und 21:00 Uhr genutzt werden.","La piscina può essere utilizzata ogni giorno dalle 9:00 alle 21:00.","Z basenu można korzystać codziennie w godzinach od 9:00 do 21:00.","Басейном можна користуватися щодня з 9:00 до 21:00.") },
   { id: "checkout", label: tr("Kijelentkezés","Check-out","Check-out","Check-out","Wymeldowanie","Виїзд"), answer: tr("A kijelentkezés legkésőbb 10:00 óráig lehetséges. Megkérjük vendégeinket, hogy a kulcsot hagyják a szobaajtóban.","Check-out is possible until 10:00 at the latest. Please leave the key in the room door.","Der Check-out ist spätestens bis 10:00 Uhr möglich. Wir bitten unsere Gäste, den Schlüssel in der Zimmertür zu lassen.","Il check-out è possibile al più tardi entro le 10:00. Chiediamo gentilmente agli ospiti di lasciare la chiave nella porta della camera.","Wymeldowanie jest możliwe najpóźniej do godziny 10:00. Prosimy gości o pozostawienie klucza w drzwiach pokoju.","Виїзд можливий не пізніше 10:00. Просимо гостей залишити ключ у дверях номера.") },
   { id: "checkin", label: tr("Bejelentkezés","Check-in","Check-in","Check-in","Zameldowanie","Заселення"), answer: tr("A bejelentkezés 14:00 órától lehetséges.","Check-in is possible from 14:00.","Der Check-in ist ab 14:00 Uhr möglich.","Il check-in è possibile dalle 14:00.","Zameldowanie jest możliwe od godziny 14:00.","Заселення можливе з 14:00.") },
@@ -250,15 +250,15 @@ const faqItems: MenuItem[] = [
 
 const extraVoiceItems: MenuItem[] = [
   { id: "greeting", label: tr("Köszönés","Greeting","Begrüßung","Saluto","Powitanie","Вітання"), answer: tr("Szia! Kata vagyok, a Silver Garden virtuális recepciósa. Miben segíthetek?","Hello! I'm Kata, the Silver Garden virtual receptionist. How can I help?","Hallo! Ich bin Kata, die virtuelle Rezeptionistin von Silver Garden. Wie kann ich helfen?","Ciao! Sono Kata, la receptionist virtuale di Silver Garden. Come posso aiutarti?","Cześć! Jestem Kata, wirtualna recepcjonistka Silver Garden. W czym mogę pomóc?","Привіт! Я Ката, віртуальна адміністраторка Silver Garden. Чим можу допомогти?") },
-  { id: "nearby", label: tr("Környék","Nearby","Umgebung","Dintorni","Okolica","Поруч"), answer: tr("A környéken ajánljuk a Valhalla Bistrót, a Kiskert Éttermet és a Silver Éttermet. Bevásárlás: a PAR üzlet körülbelül 100 méterre található, a Lidl pedig körülbelül 8 perc sétára van. A gyógyszertár a Lidl mellett található. A strandot a parkoló bal oldalánál induló levezető úton körülbelül 2 perc alatt éri el.","Nearby we recommend Valhalla Bistro, Kiskert Restaurant and Silver Restaurant. For shopping, PAR store is about 100 meters away and Lidl is about 8 minutes away on foot. The pharmacy is next to Lidl. The beach can be reached in about 2 minutes via the path on the left side of the parking area.","In der Nähe empfehlen wir das Valhalla Bistro, das Kiskert Restaurant und das Silver Restaurant. Einkaufsmöglichkeiten: Das PAR-Geschäft ist etwa 100 Meter entfernt und Lidl etwa 8 Minuten zu Fuß. Die Apotheke befindet sich neben Lidl. Den Strand erreichen Sie in etwa 2 Minuten über den Weg links vom Parkplatz.","Nei dintorni consigliamo Valhalla Bistro, Kiskert Restaurant e Silver Restaurant. Per fare la spesa, il negozio PAR è a circa 100 metri e Lidl a circa 8 minuti a piedi. La farmacia si trova accanto al Lidl. La spiaggia è raggiungibile in circa 2 minuti tramite il sentiero a sinistra del parcheggio.","W pobliżu polecamy Valhalla Bistro, restaurację Kiskert oraz Silver Restaurant. Sklep PAR znajduje się około 100 metrów stąd, a Lidl około 8 minut spacerem. Apteka znajduje się obok Lidla. Na plażę dojdziesz w około 2 minuty ścieżką po lewej stronie parkingu.","Поруч рекомендуємо Valhalla Bistro, ресторан Kiskert і Silver Restaurant. Магазин PAR знаходиться приблизно за 100 метрів, а Lidl — за 8 хвилин пішки. Аптека розташована поруч із Lidl. До пляжу можна дійти приблизно за 2 хвилини доріжкою ліворуч від парковки.") },
+  { id: "nearby", label: tr("Környék","Nearby","Umgebung","Dintorni","Okolica","Поруч"), answer: tr("A környéken ajánljuk a Valhalla Éttermet, a Kiskert Éttermet és a Silver Éttermet. Bevásárlás: a SPÁR üzlet körülbelül 100 méterre található, a Lidl pedig körülbelül 8 perc sétára van. A gyógyszertár a Lidl mellett található. A strandot a parkoló bal oldalánál induló levezető úton körülbelül 2 perc alatt éri el.","Nearby we recommend Valhalla Bistro, Kiskert Restaurant and Silver Restaurant. For shopping, PAR store is about 100 meters away and Lidl is about 8 minutes away on foot. The pharmacy is next to Lidl. The beach can be reached in about 2 minutes via the path on the left side of the parking area.","In der Nähe empfehlen wir das Valhalla Bistro, das Kiskert Restaurant und das Silver Restaurant. Einkaufsmöglichkeiten: Das PAR-Geschäft ist etwa 100 Meter entfernt und Lidl etwa 8 Minuten zu Fuß. Die Apotheke befindet sich neben Lidl. Den Strand erreichen Sie in etwa 2 Minuten über den Weg links vom Parkplatz.","Nei dintorni consigliamo Valhalla Bistro, Kiskert Restaurant e Silver Restaurant. Per fare la spesa, il negozio PAR è a circa 100 metri e Lidl a circa 8 minuti a piedi. La farmacia si trova accanto al Lidl. La spiaggia è raggiungibile in circa 2 minuti tramite il sentiero a sinistra del parcheggio.","W pobliżu polecamy Valhalla Bistro, restaurację Kiskert oraz Silver Restaurant. Sklep PAR znajduje się około 100 metrów stąd, a Lidl około 8 minut spacerem. Apteka znajduje się obok Lidla. Na plażę dojdziesz w około 2 minuty ścieżką po lewej stronie parkingu.","Поруч рекомендуємо Valhalla Bistro, ресторан Kiskert і Silver Restaurant. Магазин PAR знаходиться приблизно за 100 метрів, а Lidl — за 8 хвилин пішки. Аптека розташована поруч із Lidl. До пляжу можна дійти приблизно за 2 хвилини доріжкою ліворуч від парковки.") },
   { id: "programs", label: tr("Programlehetőségek","Programs","Programme","Attività","Atrakcje","Розваги"), answer: tr("Programokhoz javaslom a Balaton-parti sétát, strandot, hajózást, kilátókat és a siófoki esti programokat.","For things to do, I suggest a lakeside walk, beach, boat trips, viewpoints, and evening programs in Siófok.","Für Aktivitäten empfehle ich einen Spaziergang am Balaton, Strand, Schifffahrt, Aussichtspunkte und Abendprogramme in Siófok.","Per le attività consiglio una passeggiata sul lago, la spiaggia, gite in barca, punti panoramici e programmi serali a Siófok.","Jeśli chodzi o atrakcje, polecam spacer nad Balatonem, plażę, rejsy statkiem, punkty widokowe i wieczorne wyjścia w Siófok.","Щодо розваг, раджу прогулянку набережною Балатону, пляж, прогулянки на кораблику, оглядові точки та вечірні програми в Шіофоку.") },
   { id: "balaton", label: tr("Balaton","Lake Balaton","Balaton","Balaton","Balaton","Балатон"), answer: tr("A Balaton Magyarország legnagyobb tava. Siófokon népszerű a szabadstrand és a kikötő.","Lake Balaton is Hungary's largest lake. In Siófok, the free beach and the harbour are popular.","Der Balaton ist der größte See Ungarns. In Siófok sind der freie Strand und der Hafen besonders beliebt.","Il Balaton è il lago più grande dell’Ungheria. A Siófok sono molto popolari la spiaggia libera e il porto.","Balaton to największe jezioro na Węgrzech. W Siófok popularne są plaża bezpłatna i port.","Балатон — найбільше озеро Угорщини. У Шіофоку популярні безкоштовний пляж і порт.") },
     {
     id: "ettermek",
     label: tr("Éttermek","Restaurants","Restaurants","Ristoranti","Restauracje","Ресторани"),
     answer: tr(
-      "Ajánlott: Valhalla Bistro. Silver Étterem,  Kiskert Étterem.",
-      "Recommended: Valhalla Bistro, Silver Restaurant, Kiskert Restaurant.",
+      "Ajánlott: Valhalla Étterem. Silver Étterem,  Kiskert Étterem.",
+      "Recommended: Valhalla Restaurant, Silver Restaurant, Kiskert Restaurant.",
       "Empfohlen: Valhalla Bistro. Silver Restaurant, Kiskert Restaurant.",
       "Consigliato: Valhalla Bistro. Silver Restaurant, Kiskert Restaurant.",
       "Polecane: Valhalla Bistro. Silver Restaurant, Kiskert Restaurant.",
@@ -293,31 +293,31 @@ const extraVoiceItems: MenuItem[] = [
     id: "taxi",
     label: tr("Taxi rendelés","Taxi order","Taxi bestellen","Taxi","Taxi","Таксі"),
     answer: tr(
-      "Taxi rendelés: 06 20 9756440",
-      "Taxi: 06 20 9756440",
-      "Taxi: 06 20 9756440",
-      "Taxi: 06 20 9756440",
-      "Taxi: 06 20 9756440",
-      "Таксі: 06 20 9756440"
+      "Taxi rendelés: Alfa Taxi 06 20 9756440",
+      "Taxi: Alfa Taxi 06 20 9756440",
+      "Taxi: Alfa Taxi 06 20 9756440",
+      "Taxi: Alfa Taxi 06 20 9756440",
+      "Taxi: Alfa Taxi 06 20 9756440",
+      "Таксі: Alfa Taxi 06 20 9756440"
     )
   },
   {
     id: "etelrendeles",
     label: tr("Ételrendelés","Food delivery","Essen bestellen","Ordine cibo","Zamów jedzenie","Замовлення їжі"),
     answer: tr(
-      "Ételrendelés: Amigo Etterem 06 84 310 923",
-      "Food delivery: Amigo Etterem 06 84 310 923",
-      "Essen bestellen: Amigo Etterem 06 84 310 923",
-      "Ordine cibo: Amigo Etterem 06 84 310 923",
-      "Zamów jedzenie: Amigo Etterem 06 84 310 923",
-      "Замовлення їжі: Amigo Etterem 06 84 310 923"
+      "Ételrendelés: Amigo Étterem 06 84 310 923",
+      "Food delivery: Amigo Étterem 06 84 310 923",
+      "Essen bestellen: Amigo Étterem 06 84 310 923",
+      "Ordine cibo: Amigo Étterem 06 84 310 923",
+      "Zamów jedzenie: Amigo Étterem 06 84 310 923",
+      "Замовлення їжі: Amigo Étterem 06 84 310 923"
     )
   },
   {
     id: "dohanyzas",
     label: tr("Dohányzás","Smoking","Rauchen","Fumare","Palenie","Куріння"),
     answer: tr(
-      "Dohányzás A szobában tilos kizárólag a teraszon illetve a kijelölt helyen engedélyezett.",
+      "Dohányzás A szobában tilos. Kizárólag a teraszon illetve a kijelölt helyen engedélyezett.",
       "Smoking It is not allowed in the room, only on the terrace or in the designated area..",
       "Rauchen Im Zimmer ist es nicht gestattet, nur auf der Terrasse oder im dafür vorgesehenen Bereich..",
       "Fumare è consentito Non è consentito in camera, ma solo sulla terrazza o nell'area designata..",
